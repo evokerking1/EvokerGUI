@@ -42,6 +42,8 @@ publishing {
             artifactId = "evokergui"
             version = project.version.toString()
 
+            println("Publishing version: ${project.version.toString()}")
+
             pom {
                 name.set("EvokerGUI")
                 description.set(project.description)
