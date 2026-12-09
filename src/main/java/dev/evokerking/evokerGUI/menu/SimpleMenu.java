@@ -1,5 +1,6 @@
 package dev.evokerking.evokerGUI.menu;
 
+import com.cryptomorin.xseries.XItemStack;
 import dev.evokerking.evokerGUI.menu.components.FooterProvider;
 import dev.evokerking.evokerGUI.menu.components.HeaderProvider;
 import org.bukkit.Bukkit;
@@ -32,12 +33,12 @@ public class SimpleMenu implements Menu {
     }
 
     @Override
-    public void setItem(int slot, ItemStack item) {
+    public void setItem(int slot, XItemStack item) {
         setItem(slot, item, player -> {});
     }
 
     @Override
-    public void setItem(int slot, ItemStack item, Consumer<Player> action) {
+    public void setItem(int slot, XItemStack item, Consumer<Player> action) {
         this.actions.put(slot, action);
         getInventory().setItem(slot, item);
     }
