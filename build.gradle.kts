@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     id("java-library")
     id("maven-publish")
+    id("com.gradleup.shadow") version "9.2.2"
 }
 
 val publishingCredentials = providers.fileContents(layout.projectDirectory.file(".credentials"))
@@ -24,6 +25,7 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("org.geysermc.geyser:api:2.11.2-SNAPSHOT")
+    implementation("com.github.cryptomorin:XSeries:14.0.0")
 }
 
 java {
@@ -83,6 +85,15 @@ publishing {
     }
 }
 
-tasks {
+tasks.shadowJar {
+    archiveClassifier.set("shadowJar")
+    relocate("com.github.cryptomorin", "dev.evokerking.evokergui.utils.xseries")
+}
 
+tasks.named<Jar>("jar") {
+    archiveClassifier.set("slim")
+}
+
+tasks.assemble {
+    dependsOn(tasks.shadowJar)
 }

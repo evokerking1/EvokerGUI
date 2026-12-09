@@ -1,5 +1,4 @@
 package dev.evokerking.evokerGUI.menu.components;
 
-public interface HeaderComponent {
-
+public interface FooterProvider {
 }

@@ -1,7 +1,7 @@
 package dev.evokerking.evokerGUI.menu;
 
-import dev.evokerking.evokerGUI.menu.components.FooterComponent;
-import dev.evokerking.evokerGUI.menu.components.HeaderComponent;
+import dev.evokerking.evokerGUI.menu.components.FooterProvider;
+import dev.evokerking.evokerGUI.menu.components.HeaderProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -19,7 +19,7 @@ public class SimpleMenu implements Menu {
      * Creates a new SimpleMenu with the specified title and rows, and .
      * @param title The title of the menu**/
 
-    public SimpleMenu(String title, Rows rows, FooterComponent footerProvider, HeaderComponent headerProvider) {
+    public SimpleMenu(String title, Rows rows, FooterProvider footerProvider, HeaderProvider headerProvider) {
         this.inventory = Bukkit.createInventory(this, rows.getSize(), title);
     }
     @Override
