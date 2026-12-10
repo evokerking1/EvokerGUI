@@ -11,25 +11,33 @@ public final class EvokerGUI {
     public static boolean bedrockSupport = false;
 
     private EvokerGUI() {
-        throw new UnsupportedOperationException("EvokerGUI is a utility class and cannot be instantiated.");
+        throw new UnsupportedOperationException("EvokerGUI is a utility class and should not be instantiated.");
     }
 
 
     /**
-     * Initializes EvokerGUI and registers its listeners.
+     * Initializes EvokerGUI and registers its listeners with bedrock support disabled.
      * <p>
-     * This method will also attempt to see if Geyser-Spigot is setup on the server for enhanced bedrock support
+     * Bedrock support can be enabled by passing true to the overloaded init method.
      * <p>
      * Call this once from your plugin's onEnable method:
      * <p>
      * EvokerGUI.init(this);
      *
      * @param plugin the plugin using EvokerGUI
-     * @param tryBedrockSupport whether to try to enable bedrock support
      */
     @SuppressWarnings("unused")
+    public static void init(Plugin plugin) {
+        init(plugin, false);
+    }
 
-    public static void init(Plugin plugin, Boolean tryBedrockSupport ) {
+    /**
+     * Initializes EvokerGUI and optionally attempts to enable bedrock support.
+     *
+     * @param plugin the plugin using EvokerGUI
+     * @param tryBedrockSupport whether to try to enable bedrock support
+     */
+    public static void init(Plugin plugin, Boolean tryBedrockSupport) {
         plugin.getLogger().log(Level.INFO, "[EvokerGUI] Initializing EvokerGUI");
         if (initialized) {
             plugin.getLogger().log(Level.WARNING, "[EvokerGUI] Detected a double init for EvokerGUI");
