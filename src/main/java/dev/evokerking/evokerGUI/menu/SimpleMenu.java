@@ -33,14 +33,29 @@ public class SimpleMenu implements Menu {
     }
 
     @Override
-    public void setItem(int slot, XItemStack item) {
+    public void setItem(int slot, ItemStack item) {
         setItem(slot, item, player -> {});
     }
 
     @Override
-    public void setItem(int slot, XItemStack item, Consumer<Player> action) {
+    public void setItem(int slot, ItemStack item, Consumer<Player> action) {
         this.actions.put(slot, action);
         getInventory().setItem(slot, item);
+    }
+
+    @Override
+    public void setItem(int slotX, int slotY, ItemStack item, Consumer<Player> action) {
+        int i = ((slotY - 1) * 9) + slotX;
+        this.actions.put(i, action);
+
+        getInventory().setItem(i, item);
+    }
+
+    @Override
+    public void setItem(int slotX, int slotY, ItemStack item) {
+        int i = ((slotY - 1) * 9) + slotX;
+
+        setItem(i , item, player -> {});
     }
 
     @Override
